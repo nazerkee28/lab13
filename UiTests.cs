@@ -30,6 +30,18 @@ public class UiTests
         Assert.That(new InventoryPage(driver!).Title, Is.EqualTo("Products"));
         Assert.That(driver!.Url, Does.Contain("inventory.html"));
     }
+    [Test]
+[Category("Regression")]
+public void LoginWithCorrectPassword()
+{
+    login.Login("standard_user", "secret_sauce");
+
+    Assert.That(driver!.Url,
+        Does.Contain("inventory.html"));
+
+    Assert.That(new InventoryPage(driver!).Title,
+        Is.EqualTo("Products"));
+}
     [TestCase("standard_user", "wrong_password", "Epic sadface: Username and password do not match any user in this service")]
     [TestCase("", "", "Epic sadface: Username is required")]
     public void InvalidLogin(string user, string password, string expected)

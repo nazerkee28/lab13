@@ -23,7 +23,7 @@ public class LoginPage(IWebDriver driver) : Page(driver)
     public void Open() => Driver.Navigate().GoToUrl("https://www.saucedemo.com/");
     public void Login(string user, string password)
     {
-        Type("username", user); Type("password", "wrong_password"); Click("login-button");
+        Type("username", user); Type("password", password); Click("login-button");
     }
     public string Error => Text("error");
 }
